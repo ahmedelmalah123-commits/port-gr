@@ -354,11 +354,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 [dir=rtl] .tools-group h3{font:600 clamp(16px,1.7vw,21px)/1.7 var(--arabic)}
 .tools-group h3 span{color:var(--red);font:600 10px var(--display)}
 .tool-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:1px;background:rgba(255,255,248,.2)}
-.tool-mark{position:relative;display:flex;min-width:0;min-height:194px;flex-direction:column;align-items:flex-start;padding:18px 16px;background:var(--ink);transition:background var(--fast) var(--ease)}
-.tool-mark:hover{background:#171717}
-.tool-mark-icon{display:grid;width:66px;height:58px;place-items:center;padding:6px;background:var(--paper);color:var(--red)}
-.tool-mark-icon img{width:100%;height:100%;object-fit:contain;object-position:center}
-.tool-mark-icon svg{width:44px;height:44px}
+.tool-mark{position:relative;display:flex;min-width:0;min-height:194px;flex-direction:column;align-items:flex-start;padding:18px 16px;background:rgba(255,255,248,.04);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,248,.1);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,248,.08);transition:transform var(--fast) var(--ease),background var(--fast) var(--ease),border-color var(--fast) var(--ease),box-shadow var(--fast) var(--ease)}
+.tool-mark:hover{background:rgba(255,255,248,.08);border-color:rgba(255,255,248,.22);transform:translateY(-2px);box-shadow:0 12px 36px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,248,.14)}
+.tool-mark-icon{display:grid;width:68px;height:68px;place-items:center;padding:12px;border-radius:14px;background:rgba(255,255,248,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,248,.14);box-shadow:inset 0 1px 0 rgba(255,255,248,.15),0 4px 16px rgba(0,0,0,.2);color:var(--cream)}
+.tool-mark-icon img{width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.tool-mark-icon svg{width:36px;height:36px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
 .tool-mark-wide-logo .tool-mark-icon{width:100%;max-width:180px}
 .tool-mark h4{margin:8px 0 4px;color:var(--cream);font:700 13px/1.35 var(--display)}
 .tool-mark p{margin:0;color:rgba(255,255,248,.63);font-size:10px;line-height:1.6}
