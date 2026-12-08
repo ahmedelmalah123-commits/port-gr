@@ -173,6 +173,86 @@ export const projects: PortfolioProject[] = [
     tone: "paper",
   },
   {
+    slug: "graphic-design-01",
+    kind: "graphic",
+    title: { en: "Graphic Design 01", ar: "تصميم جرافيك 01" },
+    category: { en: "Graphic design", ar: "تصميم جرافيك" },
+    summary: {
+      en: "Selected graphic design artwork.",
+      ar: "عمل تصميم جرافيك مختار.",
+    },
+    image: "/assets/projects/design-01.webp",
+    alt: {
+      en: "Graphic design artwork 01.",
+      ar: "تصميم جرافيك 01.",
+    },
+    tone: "paper",
+  },
+  {
+    slug: "graphic-design-02",
+    kind: "graphic",
+    title: { en: "Graphic Design 02", ar: "تصميم جرافيك 02" },
+    category: { en: "Graphic design", ar: "تصميم جرافيك" },
+    summary: {
+      en: "Selected graphic design artwork.",
+      ar: "عمل تصميم جرافيك مختار.",
+    },
+    image: "/assets/projects/design-02.webp",
+    alt: {
+      en: "Graphic design artwork 02.",
+      ar: "تصميم جرافيك 02.",
+    },
+    tone: "ink",
+  },
+  {
+    slug: "graphic-design-03",
+    kind: "graphic",
+    title: { en: "Graphic Design 03", ar: "تصميم جرافيك 03" },
+    category: { en: "Graphic design", ar: "تصميم جرافيك" },
+    summary: {
+      en: "Selected graphic design artwork.",
+      ar: "عمل تصميم جرافيك مختار.",
+    },
+    image: "/assets/projects/design-03.webp",
+    alt: {
+      en: "Graphic design artwork 03.",
+      ar: "تصميم جرافيك 03.",
+    },
+    tone: "paper",
+  },
+  {
+    slug: "graphic-design-04",
+    kind: "graphic",
+    title: { en: "Graphic Design 04", ar: "تصميم جرافيك 04" },
+    category: { en: "Graphic design", ar: "تصميم جرافيك" },
+    summary: {
+      en: "Selected graphic design artwork.",
+      ar: "عمل تصميم جرافيك مختار.",
+    },
+    image: "/assets/projects/design-04.webp",
+    alt: {
+      en: "Graphic design artwork 04.",
+      ar: "تصميم جرافيك 04.",
+    },
+    tone: "ink",
+  },
+  {
+    slug: "graphic-design-05",
+    kind: "graphic",
+    title: { en: "Graphic Design 05", ar: "تصميم جرافيك 05" },
+    category: { en: "Graphic design", ar: "تصميم جرافيك" },
+    summary: {
+      en: "Selected graphic design artwork.",
+      ar: "عمل تصميم جرافيك مختار.",
+    },
+    image: "/assets/projects/design-05.webp",
+    alt: {
+      en: "Graphic design artwork 05.",
+      ar: "تصميم جرافيك 05.",
+    },
+    tone: "paper",
+  },
+  {
     slug: "medical-social",
     kind: "campaign",
     title: { en: "GoodHealth", ar: "GoodHealth" },
