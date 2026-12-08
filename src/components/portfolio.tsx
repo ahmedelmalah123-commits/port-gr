@@ -200,15 +200,17 @@ function BrandSpread({ locale }: { locale: Locale }) {
 
 function PosterSequence({ locale }: { locale: Locale }) {
   const copy = homeCopy[locale];
-  const green = getProject("green-crescent")!;
+  const graphicProjects = projects.filter((p) => p.kind === "graphic");
   return (
     <section className="poster-section" id="graphic-design">
       <SectionIntro index="06" label={copy.graphicLabel} title={copy.graphicTitle} />
       <div className="poster-sequence">
-        <Reveal className="poster-panel poster-green">
-          <ImagePanel project={green} locale={locale} />
-          <ProjectLabel project={green} locale={locale} number="01" />
-        </Reveal>
+        {graphicProjects.map((item, idx) => (
+          <Reveal className="poster-panel poster-green" key={item.slug}>
+            <ImagePanel project={item} locale={locale} />
+            <ProjectLabel project={item} locale={locale} number={String(idx + 1).padStart(2, "0")} />
+          </Reveal>
+        ))}
       </div>
     </section>
   );
@@ -274,8 +276,8 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <GallerySection locale={locale} />
         <ToolsShowcase locale={locale} />
+        <GallerySection locale={locale} />
 
         <section className="featured-section" id="work">
           <div className="featured-heading">

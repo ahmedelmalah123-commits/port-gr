@@ -2,7 +2,23 @@ import Image from "next/image";
 import type { Locale } from "@/lib/content";
 
 type ToolGroupId = "ai" | "design" | "video" | "social" | "development" | "data";
-type Tool = { name: string; logo?: string; conceptIcon?: "brain" | "agent" | "prompt" | "vision" | "rest" | "sql" | "workflow" | "webhook" | "integration"; description: Record<Locale, string> };
+type ConceptIconName =
+  | "brain"
+  | "agent"
+  | "prompt"
+  | "vision"
+  | "rest"
+  | "sql"
+  | "workflow"
+  | "webhook"
+  | "integration"
+  | "ps"
+  | "ai_adobe"
+  | "id"
+  | "pr"
+  | "ae"
+  | "xd";
+type Tool = { name: string; logo?: string; conceptIcon?: ConceptIconName; description: Record<Locale, string> };
 type ToolGroup = { id: ToolGroupId; title: Record<Locale, string>; tools: Tool[]; note?: Record<Locale, string> };
 
 const groups: ToolGroup[] = [
@@ -15,11 +31,18 @@ const groups: ToolGroup[] = [
     { name: "Prompt Engineering", conceptIcon: "prompt", description: { ar: "تصميم وتحسين تعليمات النماذج اللغوية.", en: "Designing and refining instructions for language models." } },
     { name: "Computer Vision", conceptIcon: "vision", description: { ar: "تقنيات فهم الصور والمحتوى المرئي.", en: "Techniques for interpreting images and visual content." } },
   ], note: { ar: "Integrity غير مضاف لحين تحديد المنتج المقصود.", en: "Integrity is omitted until the exact product is identified." } },
-  { id: "design", title: { ar: "التصميم الجرافيكي وواجهات المستخدم", en: "UI/UX & Graphic Design" }, tools: [
+  { id: "design", title: { ar: "التصميم الجرافيكي وواجهات المستخدم (Adobe & UI)", en: "UI/UX & Graphic Design (Adobe & UI)" }, tools: [
+    { name: "Adobe Photoshop", conceptIcon: "ps", description: { ar: "تعديل الصور، الدمج البصري، وتصميم إعلانات السوشيال ميديا.", en: "Photo retouching, compositing, and social media artwork." } },
+    { name: "Adobe Illustrator", conceptIcon: "ai_adobe", description: { ar: "تصميم الشعارات، الهويات البصرية، والرسوم المتجهة.", en: "Logos, brand identities, and vector illustration." } },
+    { name: "Adobe InDesign", conceptIcon: "id", description: { ar: "تصميم المطبوعات، الكتيبات، وملفات العرض الاحترافية.", en: "Editorial layouts, brand books, and print-ready documents." } },
+    { name: "Adobe XD", conceptIcon: "xd", description: { ar: "تصميم واجهات المستخدم وتجربة الاستخدام.", en: "UI/UX design and interactive wireframing." } },
     { name: "Figma", logo: "/assets/tools/figma.svg", description: { ar: "تصميم الواجهات والنماذج الأولية التفاعلية.", en: "Interface design and interactive prototyping." } },
     { name: "Canva", logo: "/assets/tools/canva.svg", description: { ar: "تصميم محتوى بصري وتحريره.", en: "Visual content design and editing." } },
   ] },
-  { id: "video", title: { ar: "الفيديو والحركة", en: "Video & Motion" }, tools: [], note: { ar: "لم تُذكر أدوات محددة لهذه المجموعة.", en: "No specific tools were named for this group." } },
+  { id: "video", title: { ar: "الفيديو والموشن جرافيك", en: "Video & Motion" }, tools: [
+    { name: "Adobe Premiere Pro", conceptIcon: "pr", description: { ar: "مونتاج الفيديو وتحرير المحتوى المرئي.", en: "Video editing and visual storytelling." } },
+    { name: "Adobe After Effects", conceptIcon: "ae", description: { ar: "الموشن جرافيك، المؤثرات البصرية، وتحريك الشعارات.", en: "Motion graphics, visual effects, and logo animation." } },
+  ] },
   { id: "social", title: { ar: "السوشيال ميديا والتسويق", en: "Social Media & Marketing" }, tools: [], note: { ar: "لم تُذكر أدوات محددة لهذه المجموعة.", en: "No specific tools were named for this group." } },
   { id: "development", title: { ar: "البرمجة والتطوير والأتمتة", en: "Development & Automation" }, tools: [
     { name: "Python", logo: "/assets/tools/python.svg", description: { ar: "لغة برمجة متعددة الاستخدامات.", en: "General-purpose programming language." } },
@@ -57,7 +80,24 @@ function ConceptIcon({ icon }: { icon: NonNullable<Tool["conceptIcon"]> }) {
     case "workflow": return <svg {...base}><rect x="4" y="5" width="13" height="10" rx="2"/><rect x="31" y="33" width="13" height="10" rx="2"/><rect x="31" y="5" width="13" height="10" rx="2"/><path d="M17 10h6a8 8 0 0 1 8 8v15M10 15v15a8 8 0 0 0 8 8h13"/></svg>;
     case "webhook": return <svg {...base}><circle cx="24" cy="24" r="4"/><circle cx="10" cy="10" r="4"/><circle cx="38" cy="10" r="4"/><circle cx="10" cy="38" r="4"/><circle cx="38" cy="38" r="4"/><path d="m13 13 8 8m14-8-8 8m-14 14 8-8m14 8-8-8"/></svg>;
     case "integration": return <svg {...base}><path d="M18 8v11m12-11v11M14 19h20v5a10 10 0 0 1-10 10h0a10 10 0 0 1-10-10v-5Zm10 15v9"/></svg>;
+    case "ps": return <AdobeBadge label="Ps" bg="#001E36" fg="#31A8FF" />;
+    case "ai_adobe": return <AdobeBadge label="Ai" bg="#330000" fg="#FF9A00" />;
+    case "id": return <AdobeBadge label="Id" bg="#49021F" fg="#FF3366" />;
+    case "pr": return <AdobeBadge label="Pr" bg="#00005B" fg="#9999FF" />;
+    case "ae": return <AdobeBadge label="Ae" bg="#00005B" fg="#9999FF" />;
+    case "xd": return <AdobeBadge label="Xd" bg="#470137" fg="#FF61F6" />;
   }
+}
+
+function AdobeBadge({ label, bg, fg }: { label: string; bg: string; fg: string }) {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="3" y="3" width="42" height="42" rx="10" fill={bg} stroke={fg} strokeWidth="2" />
+      <text x="24" y="30" textAnchor="middle" fill={fg} fontSize="19" fontWeight="700" fontFamily="system-ui, -apple-system, sans-serif">
+        {label}
+      </text>
+    </svg>
+  );
 }
 
 export function ToolsShowcase({ locale }: { locale: Locale }) {
