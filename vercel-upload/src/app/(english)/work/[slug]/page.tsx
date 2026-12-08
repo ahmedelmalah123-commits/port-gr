@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PortfolioProjectPage } from "@/components/portfolio";
+import { getProject, projects } from "@/lib/content";
+
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return {};
+  return {
+    title: project.title.en,
+    description: project.summary.en,
+    alternates: {
+      languages: { en: "/work/" + slug, ar: "/ar/work/" + slug },
+    },
+  };
+}
+
+export default async function WorkPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) notFound();
+  return <PortfolioProjectPage locale="en" project={project} />;
+}
